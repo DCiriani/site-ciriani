@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diego Ciriani | Psicólogo de Relacionamento</title>
+  <meta name="description" content="Psicólogo especialista em relacionamentos. Atendimento online para brasileiros no mundo todo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A96E;
+      --gold-light: #D4B483;
+      --gold-dark: #A8864A;
+      --bg-dark: #0D0D0D;
+      --bg-card: #141414;
+      --bg-card2: #1A1A1A;
+      --text-main: #F5F0E8;
+      --text-muted: #9A9082;
+      --border: rgba(201,169,110,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      position: relative;
+      width: 48px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-icon .dc-d {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      letter-spacing: -4px;
+    }
+
+    .nav-logo-icon .dc-c {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-left: 2px;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nav-logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .nav-logo-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-main); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { transform: scaleX(1); }
+    .nav-links a.active { color: var(--text-main); }
+
+    .btn-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-nav:hover { background: var(--gold); color: var(--bg-dark); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh;
+      padding: 72px 5% 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #inicio::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 70% 50%, rgba(201,169,110,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content { padding: 60px 0; }
+
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 24px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 440px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--bg-dark);
+      padding: 14px 28px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--gold); }
+
+    .btn-ghost .play-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      transition: border-color 0.2s;
+    }
+    .btn-ghost:hover .play-icon { border-color: var(--gold); }
+
+    .hero-badges {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .badge svg { color: var(--gold); flex-shrink: 0; }
+
+    /* Hero image side */
+    .hero-image-wrap {
+      position: relative;
+      height: 600px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .hero-photo {
+      width: 100%;
+      max-width: 460px;
+      height: 580px;
+      object-fit: cover;
+      border-radius: 8px 8px 0 0;
+      display: block;
+    }
+
+    .hero-photo-placeholder {
+      width: 100%;
+      max-width: 460px;
+      height: 580px;
+      background: linear-gradient(160deg, #1e1a14 0%, #141210 100%);
+      border-radius: 8px 8px 0 0;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+      color: var(--text-muted);
+    }
+
+    .hero-photo-placeholder svg { color: var(--gold); opacity: 0.4; }
+    .hero-photo-placeholder span { font-size: 13px; letter-spacing: 1px; }
+
+    .hero-quote {
+      position: absolute;
+      bottom: 80px;
+      right: -20px;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      max-width: 220px;
+    }
+
+    .hero-quote::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .hero-quote p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-main);
+      font-style: italic;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 5%; }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .section-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 56px;
+    }
+
+    /* ── AREAS ── */
+    #areas { background: #0a0a0a; }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .area-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: border-color 0.25s, transform 0.2s;
+      cursor: default;
+    }
+
+    .area-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .area-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 20px;
+      color: var(--gold);
+    }
+
+    .area-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .area-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── SOBRE ── */
+    #sobre {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .sobre-image-wrap {
+      position: relative;
+    }
+
+    .sobre-photo {
+      width: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sobre-photo-placeholder {
+      width: 100%;
+      height: 500px;
+      background: linear-gradient(160deg, #1a1612 0%, #111 100%);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+
+    .sobre-photo-placeholder svg { color: var(--gold); opacity: 0.3; }
+
+    .sobre-content .section-tag,
+    .sobre-content .section-title { text-align: left; }
+    .sobre-content .section-divider { margin-left: 0; }
+
+    .sobre-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .sobre-title span { color: var(--gold); }
+
+    .sobre-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .sobre-list {
+      list-style: none;
+      margin-bottom: 36px;
+    }
+
+    .sobre-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sobre-list li svg { color: var(--gold); flex-shrink: 0; }
+
+    .sobre-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .value-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .value-icon {
+      width: 38px;
+      height: 38px;
+      background: rgba(201,169,110,0.1);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .value-text h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .value-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── ABORDAGEM ── */
+    #abordagem { background: #0a0a0a; }
+
+    .abordagem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .abordagem-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+
+    .abordagem-card:hover { border-color: var(--gold); }
+
+    .abordagem-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      font-weight: 700;
+      color: rgba(201,169,110,0.08);
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      line-height: 1;
+    }
+
+    .abordagem-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .abordagem-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* ── DEPOIMENTOS ── */
+    #depoimentos { }
+
+    .depoimentos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .depo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 32px 28px;
+    }
+
+    .depo-stars {
+      color: var(--gold);
+      font-size: 16px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .depo-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .depo-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .depo-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(201,169,110,0.15);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .depo-author-info span {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .depo-author-info small {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ── CTA ── */
+    #cta {
+      background: linear-gradient(135deg, #151208 0%, #0d0d0d 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 80px 5%;
+    }
+
+    .cta-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .cta-icon {
+      width: 60px;
+      height: 60px;
+      background: rgba(201,169,110,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cta-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* ── CONTATO ── */
+    #contato { background: #0a0a0a; }
+
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contato-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .contato-info p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .contato-items { display: flex; flex-direction: column; gap: 20px; }
+
+    .contato-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contato-item-icon {
+      width: 42px;
+      height: 42px;
+      background: rgba(201,169,110,0.1);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .contato-item-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .contato-item-text p {
+      font-size: 14px;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .horarios {
+      margin-top: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .horarios h4 {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .horario-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .horario-row:last-child { border-bottom: none; }
+    .horario-row span:first-child { color: var(--text-muted); }
+    .horario-row span:last-child { color: var(--text-main); }
+
+    /* Form */
+    .contato-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 40px;
+    }
+
+    .contato-form h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--text-main);
+      margin-bottom: 28px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--text-main);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-group select option { background: #1a1a1a; }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--bg-dark);
+      border: none;
+      padding: 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-submit:hover { background: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border);
+      padding: 56px 5% 24px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-top: 16px;
+      max-width: 260px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-col .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .footer-contact-item svg { color: var(--gold); flex-shrink: 0; }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ── WHATSAPP FLOAT ── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 200;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-float:hover { transform: scale(1.08); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 4%; }
+      .nav-links, .btn-nav { display: none; }
+      .hamburger { display: flex; }
+
+      .nav-mobile-open .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 72px; left: 0; right: 0;
+        background: rgba(13,13,13,0.98);
+        padding: 24px 5%;
+        gap: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-mobile-open .btn-nav {
+        display: flex;
+        margin: 0 5% 24px;
+      }
+
+      #inicio {
+        grid-template-columns: 1fr;
+        padding-top: 100px;
+        min-height: auto;
+        padding-bottom: 60px;
+      }
+
+      .hero-image-wrap { display: none; }
+
+      #sobre {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .sobre-image-wrap { display: none; }
+
+      .contato-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .footer-top { grid-template-columns: 1fr; }
+
+      .sobre-values { grid-template-columns: 1fr; }
+
+      .hero-quote { display: none; }
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up { animation: fadeUp 0.7s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo">
+    <div class="nav-logo-icon"><span class="dc-d">D</span><span class="dc-c">C</span></div>
+    <div class="nav-logo-text">
+      <div class="nav-logo-name">Diego Ciriani</div>
+      <div class="nav-logo-sub">Psicólogo Clínico</div>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#inicio" class="active">Início</a></li>
+    <li><a href="#sobre">Sobre Mim</a></li>
+    <li><a href="#abordagem">Abordagem</a></li>
+    <li><a href="#areas">Áreas de Atuação</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+
+  <a href="https://wa.me/5511999999999?text=Olá%20Diego%2C%20gostaria%20de%20agendar%20uma%20consulta!" class="btn-nav" target="_blank" rel="noopener">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Agendar Consulta
+  </a>
+
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="inicio">
+  <div class="hero-content fade-up">
+    <p class="hero-tag">Psicologia de Relacionamentos</p>
+    <h1 class="hero-title">
+      Relacionamentos mais<br>
+      saudáveis começam com<br>
+      <em>você.</em>
+    </h1>
+    <p class="hero-desc">
+      A psicoterapia é um espaço seguro para você se conhecer, transformar padrões afetivos e construir relações que te fazem bem.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5511999999999?text=Olá%20Diego%2C%20gostaria%20de%20agendar%20uma%20consulta!" class="btn-primary" target="_blank" rel="noopener">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Agendar Consulta
+      </a>
+      <a href="#sobre" class="btn-ghost">
+        <span class="play-icon">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+        </span>
+        Saiba Mais
+      </a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Sigilo Profissional
+      </div>
+      <div class="badge">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        100% Online
+      </div>
+      <div class="badge">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Baseado em Evidências
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image-wrap fade-up delay-2">
+    <img src="foto-hero.jpg" alt="Diego Ciriani" class="hero-photo" />
+
+    <div class="hero-quote">
+      <p>Transformação acontece quando você se escolhe todos os dias.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ÁREAS ══ -->
+<section id="areas">
+  <p class="section-tag">Como Posso Te Ajudar</p>
+  <h2 class="section-title">Áreas de Atuação</h2>
+  <div class="section-divider"></div>
+
+  <div class="areas-grid">
+    <div class="area-card">
+      <div class="area-icon">
+        <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <h3>Relacionamentos</h3>
+      <p>Melhore sua comunicação, resolva conflitos e construa vínculos afetivos mais saudáveis e duradouros.</p>
+    </div>
+
+    <div class="area-card">
+      <div class="area-icon">
+        <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <h3>Autoestima</h3>
+      <p>Desenvolva confiança, autoconhecimento e amor-próprio para se relacionar de forma mais plena.</p>
+    </div>
+
+    <div class="area-card">
+      <div class="area-icon">
+        <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <h3>Amor-Próprio</h3>
+      <p>Aprenda a se priorizar, estabelecer limites saudáveis e cultivar uma relação gentil consigo mesmo.</p>
+    </div>
+
+    <div class="area-card">
+      <div class="area-icon">
+        <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      </div>
+      <h3>Traumas Afetivos</h3>
+      <p>Supere o luto afetivo, traições e términos com acolhimento e estratégias baseadas em evidências.</p>
+    </div>
+
+    <div class="area-card">
+      <div class="area-icon">
+        <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <h3>Ansiedade</h3>
+      <p>Estratégias eficazes para lidar com a ansiedade nos relacionamentos e no dia a dia.</p>
+    </div>
+
+    <div class="area-card">
+      <div class="area-icon">
+        <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <h3>Atendimento Online</h3>
+      <p>Atendo brasileiros no mundo todo com a mesma qualidade e acolhimento, de onde você estiver.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOBRE ══ -->
+<section id="sobre">
+  <div class="sobre-image-wrap">
+    <img src="foto-hero.jpg" alt="Diego Ciriani" class="sobre-photo" />
+  </div>
+
+  <div class="sobre-content">
+    <p class="section-tag">Sobre Mim</p>
+    <h2 class="sobre-title">Prazer, eu sou<br><span>Diego Ciriani.</span></h2>
+    <div class="section-divider"></div>
+    <p class="sobre-desc">
+      Psicólogo Clínico especialista em relacionamentos, autoestima e vínculos afetivos. Com mais de 10 anos de experiência, atuo com Terapia Cognitivo-Comportamental (TCC) ajudando pessoas a construírem relações mais saudáveis e uma vida com mais significado.
+    </p>
+
+    <ul class="sobre-list">
+      <li>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        Especialista em Psicologia de Relacionamentos
+      </li>
+      <li>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        Pós-graduado em Terapia Cognitivo-Comportamental (TCC)
+      </li>
+      <li>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        Atendimento para adultos e adolescentes
+      </li>
+      <li>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        Atendimento 100% online para brasileiros no mundo todo
+      </li>
+    </ul>
+
+    <div class="sobre-values">
+      <div class="value-item">
+        <div class="value-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="value-text">
+          <h4>Acolhimento</h4>
+          <p>Escuta empática e sem julgamentos.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>
+        </div>
+        <div class="value-text">
+          <h4>Ciência</h4>
+          <p>Tratamentos baseados em evidências.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        </div>
+        <div class="value-text">
+          <h4>Respeito</h4>
+          <p>Cada história é única e merece respeito.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+        <div class="value-text">
+          <h4>Compromisso</h4>
+          <p>Caminhamos juntos em direção à mudança.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABORDAGEM ══ -->
+<section id="abordagem">
+  <p class="section-tag">Meu Método</p>
+  <h2 class="section-title">Como Trabalho</h2>
+  <div class="section-divider"></div>
+
+  <div class="abordagem-grid">
+    <div class="abordagem-card">
+      <div class="abordagem-num">01</div>
+      <h3>Escuta Ativa</h3>
+      <p>Cada sessão começa com você. Ouço com atenção plena, sem pressa, para entender a sua história e o que te trouxe até aqui.</p>
+    </div>
+    <div class="abordagem-card">
+      <div class="abordagem-num">02</div>
+      <h3>TCC Aplicada</h3>
+      <p>Utilizo a Terapia Cognitivo-Comportamental para identificar e transformar pensamentos e padrões que prejudicam seus relacionamentos.</p>
+    </div>
+    <div class="abordagem-card">
+      <div class="abordagem-num">03</div>
+      <h3>Ferramentas Práticas</h3>
+      <p>Além das sessões, você recebe exercícios e estratégias concretas para aplicar no dia a dia e acelerar o processo de mudança.</p>
+    </div>
+    <div class="abordagem-card">
+      <div class="abordagem-num">04</div>
+      <h3>Acompanhamento Contínuo</h3>
+      <p>Acompanho sua evolução de perto, ajustando o processo conforme você avança e seus objetivos se transformam.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DEPOIMENTOS ══ -->
+<section id="depoimentos">
+  <p class="section-tag">O Que Dizem os Pacientes</p>
+  <h2 class="section-title">Histórias de Transformação</h2>
+  <div class="section-divider"></div>
+
+  <div class="depoimentos-grid">
+    <div class="depo-card">
+      <div class="depo-stars">★★★★★</div>
+      <p class="depo-text">"Depois de um relacionamento muito difícil, pensei que nunca conseguiria confiar em alguém novamente. Com o Diego aprendi a entender meus padrões e hoje estou em um relacionamento muito mais saudável."</p>
+      <div class="depo-author">
+        <div class="depo-avatar">A</div>
+        <div class="depo-author-info">
+          <span>Ana Paula</span>
+          <small>São Paulo, SP</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="depo-card">
+      <div class="depo-stars">★★★★★</div>
+      <p class="depo-text">"Nunca pensei que terapia online pudesse ser tão transformadora. O Diego criou um espaço tão seguro que me senti à vontade para falar sobre coisas que nunca contei para ninguém."</p>
+      <div class="depo-author">
+        <div class="depo-avatar">R</div>
+        <div class="depo-author-info">
+          <span>Ricardo M.</span>
+          <small>Lisboa, Portugal</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="depo-card">
+      <div class="depo-stars">★★★★★</div>
+      <p class="depo-text">"Trabalhei muito minha autoestima e aprendi a me amar antes de buscar amor nos outros. Isso mudou completamente minha forma de me relacionar. Recomendo de coração."</p>
+      <div class="depo-author">
+        <div class="depo-avatar">C</div>
+        <div class="depo-author-info">
+          <span>Carla S.</span>
+          <small>Miami, EUA</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="cta-icon">
+      <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    </div>
+    <h2 class="cta-title">Está pronto para transformar seus relacionamentos?</h2>
+    <p class="cta-sub">Dê o primeiro passo. Agende sua consulta e comece essa jornada hoje.</p>
+    <a href="https://wa.me/5511999999999?text=Olá%20Diego%2C%20gostaria%20de%20agendar%20uma%20consulta!" class="btn-primary" target="_blank" rel="noopener">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Agendar Consulta via WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ══ CONTATO ══ -->
+<section id="contato">
+  <p class="section-tag">Fale Comigo</p>
+  <h2 class="section-title">Contato</h2>
+  <div class="section-divider"></div>
+
+  <div class="contato-grid">
+    <div class="contato-info">
+      <h3>Vamos conversar?</h3>
+      <p>Entre em contato para tirar dúvidas ou agendar sua primeira consulta. Atendo brasileiros no mundo todo, de forma 100% online.</p>
+
+      <div class="contato-items">
+        <div class="contato-item">
+          <div class="contato-item-icon">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.11 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.29 6.29l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="contato-item-text">
+            <span>WhatsApp</span>
+            <p>(11) 99999-9999</p>
+          </div>
+        </div>
+
+        <div class="contato-item">
+          <div class="contato-item-icon">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contato-item-text">
+            <span>E-mail</span>
+            <p>contato@diegociriani.com.br</p>
+          </div>
+        </div>
+
+        <div class="contato-item">
+          <div class="contato-item-icon">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="contato-item-text">
+            <span>Formato</span>
+            <p>Atendimento 100% online</p>
+          </div>
+        </div>
+
+        <div class="contato-item">
+          <div class="contato-item-icon">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="contato-item-text">
+            <span>Alcance</span>
+            <p>Brasileiros no mundo todo</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="horarios">
+        <h4>Horários de Atendimento</h4>
+        <div class="horario-row">
+          <span>Segunda a Quinta</span>
+          <span>07h00 – 20h00</span>
+        </div>
+        <div class="horario-row">
+          <span>Sexta</span>
+          <span>07h00 – 17h00</span>
+        </div>
+        <div class="horario-row">
+          <span>Sábado e Domingo</span>
+          <span>Fechado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contato-form">
+      <h3>Envie uma mensagem</h3>
+      <form id="contactForm" onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" placeholder="Seu nome completo" required />
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="seu@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="assunto">Assunto</label>
+          <select id="assunto">
+            <option value="">Selecione o motivo</option>
+            <option>Relacionamentos</option>
+            <option>Autoestima e Amor-Próprio</option>
+            <option>Traumas Afetivos</option>
+            <option>Ansiedade</option>
+            <option>Agendar consulta</option>
+            <option>Outra dúvida</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" placeholder="Conte um pouco sobre o que você está buscando..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Enviar Mensagem</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#inicio" class="nav-logo" style="text-decoration:none;">
+        <div class="nav-logo-icon"><span class="dc-d">D</span><span class="dc-c">C</span></div>
+        <div class="nav-logo-text">
+          <div class="nav-logo-name">Diego Ciriani</div>
+          <div class="nav-logo-sub"><span>Psicólogo</span><span>Clínico</span></div>
+        </div>
+      </a>
+      <p>Psicoterapia baseada em ciência, acolhimento e transformação. Especialista em relacionamentos e autoestima.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre Mim</a></li>
+        <li><a href="#abordagem">Abordagem</a></li>
+        <li><a href="#areas">Áreas de Atuação</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.11 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.29 6.29l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (11) 99999-9999
+      </div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        contato@diegociriani.com.br
+      </div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Atendimento 100% online
+      </div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Brasileiros no mundo todo
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Atendimento</h4>
+      <ul>
+        <li style="color:var(--text-muted);font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Seg–Qui: 07h – 20h
+        </li>
+        <li style="color:var(--text-muted);font-size:13px;display:flex;align-items:center;gap:8px;">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Sexta: 07h – 17h
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2024 Diego Ciriani — Psicólogo Clínico &nbsp;|&nbsp; Todos os direitos reservados
+  </div>
+</footer>
+
+<!-- ══ WHATSAPP FLOAT ══ -->
+<a href="https://wa.me/5511999999999?text=Olá%20Diego%2C%20gostaria%20de%20agendar%20uma%20consulta!" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navbar').classList.toggle('nav-mobile-open');
+  }
+
+  // Close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navbar').classList.remove('nav-mobile-open');
+    });
+  });
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 100) current = section.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+
+  // Form redirect to WhatsApp
+  function submitForm(e) {
+    e.preventDefault();
+    const nome = document.getElementById('nome').value;
+    const assunto = document.getElementById('assunto').value || 'Consulta';
+    const mensagem = document.getElementById('mensagem').value;
+    const text = encodeURIComponent(
+      `Olá Diego! Meu nome é ${nome}.\n\nAssunto: ${assunto}\n\nMensagem: ${mensagem}`
+    );
+    window.open(`https://wa.me/5511999999999?text=${text}`, '_blank');
+  }
+
+  // Intersection Observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.area-card, .abordagem-card, .depo-card, .value-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
